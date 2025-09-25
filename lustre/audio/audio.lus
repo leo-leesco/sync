@@ -1,0 +1,16 @@
+
+const delay : int = 4410 (* 100ms at 44100Hz *)
+const k : float = 0.9
+
+node fifo<<n:int,y0:float>>(x:float) returns (y:float);
+var C:float^n;
+let
+	C=(y0^n) fby ([x] @ C[0..n-2])
+	y=C[n-1]
+tel
+
+node main(ic1, ic2 : float) returns (oc1, oc2 : float);
+let
+  (oc1, oc2) = (0.0 fby ic1, 0.0 fby ic2);
+tel
+
