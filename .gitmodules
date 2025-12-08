@@ -1,0 +1,3 @@
+[submodule "lustrean"]
+	path = lustrean
+	url = git@github.com:arthur-adjedj/lustrean.git
